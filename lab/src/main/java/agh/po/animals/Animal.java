@@ -1,8 +1,10 @@
 package lab.src.main.java.agh.po.animals;
 
+
 public abstract class Animal {
-    String name;
-    int legs;
+
+    protected String name;
+    protected int legs;
 
     public Animal(String name, int legs) {
         this.name = name;
@@ -11,4 +13,13 @@ public abstract class Animal {
 
     public abstract String getDescription();
 
+    public abstract void makeSound();
+
+    public int getLegs() {
+        return legs;
+    }
+
+    public String getName() {
+        return name;
+    }
 }
