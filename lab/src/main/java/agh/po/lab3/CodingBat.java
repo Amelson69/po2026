@@ -1,4 +1,4 @@
-package lab.src.main.java.agh.po.lab3;
+package agh.po.lab3;
 
 import java.util.*;
 
