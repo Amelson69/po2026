@@ -3,15 +3,28 @@ package agh.po.symulator;
 public class SkrzyniaBiegow extends Komponent{
     int aktualnyBieg;
     int iloscBiegow = 6;
+    private Sprzeglo sprzeglo;
 
-    void zwiekszBieg(){
-        if(aktualnyBieg<iloscBiegow){
-            aktualnyBieg++;
+    public SkrzyniaBiegow(Sprzeglo sprzeglo) {
+        this.sprzeglo = sprzeglo;
+        this.aktualnyBieg = 0;
+    }
+
+    public void zwiekszBieg(){
+        if (this.sprzeglo.getstanSprzegla()) {
+            if (aktualnyBieg < iloscBiegow) {
+                aktualnyBieg++;
+            }
+        else{ throw new IllegalStateException("Nie można zmienić biegu bez wciśniętego sprzęgła!");}
         }
     };
-    void zmniejszBieg(){
-        if(aktualnyBieg>0){
+    public void zmniejszBieg(){
+        if(aktualnyBieg>-1){
             aktualnyBieg--;
         }
+    }
+
+    public int getBieg(){
+        return aktualnyBieg;
     }
 }

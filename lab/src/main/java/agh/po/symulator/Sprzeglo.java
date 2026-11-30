@@ -1,15 +1,15 @@
 package agh.po.symulator;
 
 public class Sprzeglo extends Komponent{
-    boolean stanSprzegla;
+    private boolean stanSprzegla;
 
-    void wcisnij(){
-        stanSprzegla = true;
+    public void wcisnij(){
+        this.stanSprzegla = true;
     };
 
-    void zwolnij(){
-        stanSprzegla = false;
+    public void zwolnij(){
+        this.stanSprzegla = false;
     };
 
-    boolean getstanSprzegla(){return  stanSprzegla;};
+    public boolean getstanSprzegla(){return  stanSprzegla;};
 }
