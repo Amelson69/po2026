@@ -10,19 +10,23 @@ public class SkrzyniaBiegow extends Komponent{
         this.aktualnyBieg = 0;
     }
 
-    public void zwiekszBieg(){
-        if (this.sprzeglo.getstanSprzegla()) {
-            if (aktualnyBieg < iloscBiegow) {
-                aktualnyBieg++;
-            }
-        else{ throw new IllegalStateException("Nie można zmienić biegu bez wciśniętego sprzęgła!");}
+    public void zwiekszBieg() {
+        if (!this.sprzeglo.getstanSprzegla()) {
+            throw new IllegalStateException("Nie można zmienić biegu bez wciśniętego sprzęgła!");
         }
-    };
-    public void zmniejszBieg(){
-        if(aktualnyBieg>-1){
+        if (aktualnyBieg < iloscBiegow) {
+            aktualnyBieg++;
+        }
+    }
+    public void zmniejszBieg() {
+        if (!this.sprzeglo.getstanSprzegla()) {
+            throw new IllegalStateException("Nie można zmienić biegu bez wciśniętego sprzęgła!");
+        }
+        if (aktualnyBieg > 0) {
             aktualnyBieg--;
         }
     }
+
 
     public int getBieg(){
         return aktualnyBieg;

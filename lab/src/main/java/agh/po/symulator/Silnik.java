@@ -1,7 +1,8 @@
 package agh.po.symulator;
 
 public class Silnik extends Komponent{
-    int maxObroty;
+    int maxObroty = 5000;
+    int minObroty = 800;
     int obroty;
     boolean wlaczony;
     SkrzyniaBiegow skrzynia;
@@ -12,30 +13,31 @@ public class Silnik extends Komponent{
 
     void uruchom(){
         wlaczony = true;
+        obroty = minObroty;
     };
 
     void zatrzymaj(){
         wlaczony = false;
+        obroty = 0;
     };
 
-    void zwiekszObroty(){if(this.obroty+200<this.maxObroty){this.obroty = this.obroty + 200;}}
-    void zmniejszObroty(){if(this.obroty-200>0){this.obroty = this.obroty - 200;}}
-
-/*
-    void ustalObroty() {
-        if (wlaczony) {
-            this.obroty = 1000;
-        }
-        else  {
-            this.obroty = 0;
+    void zwiekszObroty(){
+        if(this.obroty+100<=this.maxObroty && this.wlaczony){
+            this.obroty = this.obroty + 100;
         }
     }
-*/
+    void zmniejszObroty(){
+        if(this.obroty-100>=this.minObroty && this.wlaczony){
+            this.obroty = this.obroty - 100;
+        }
+    }
+
+
+    public int getObroty(){return this.obroty;}
 
 
     public double getAktualnePrzelozenie() {
         return switch (this.skrzynia.aktualnyBieg) {
-            case -1 -> -0.008; // bieg wsteczny
             case 0  -> 0.0;    // luz
             case 1  -> 0.008;
             case 2  -> 0.014;

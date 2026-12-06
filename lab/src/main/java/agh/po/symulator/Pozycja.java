@@ -7,7 +7,7 @@ public class Pozycja {
     double x;
     double y;
 
-    void aktualizujPozycję(double deltaX, double deltaY, double deltaZ) {
+    void aktualizujPozycję(double deltaX, double deltaY) {
 
     }
 
@@ -15,9 +15,20 @@ public class Pozycja {
         return "Pozycja";
     }
 
-    public void przenies(double dt, double v, Pozycja cel) {
-        double odleglosc = sqrt(pow((cel.x), 2) + pow((cel.y), 2));
-        this.x = this.x + dt*v*(cel.x / odleglosc);
-        this.y = this.y + dt*v*(cel.y / odleglosc);
+    public void przemiesc(double dt, double v, Pozycja cel) {
+        double dx = cel.x - this.x;
+        double dy = cel.y - this.y;
+
+        double krok = v*dt;
+        double odleglosc = sqrt(pow(dx, 2) + pow(dy, 2));
+
+        if (odleglosc>krok) {
+            this.x = this.x + (krok * (cel.x / odleglosc)); // nawias daje cosinus kroku
+            this.y = this.y + (krok * (cel.y / odleglosc));
+        }
+        else {
+            this.x = cel.x;
+            this.y = cel.y;
+        }
     }
 }
