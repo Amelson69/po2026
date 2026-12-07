@@ -26,7 +26,7 @@ public class Pozycja {
             this.x = this.x + (krok * (cel.x / odleglosc)); // nawias daje cosinus kroku
             this.y = this.y + (krok * (cel.y / odleglosc));
         }
-        else {
+        else { //jeśli odległość jest równa 0, nie odbywa się żadne dzielenie, zakładamy krok >0 ZAWSZE
             this.x = cel.x;
             this.y = cel.y;
         }
