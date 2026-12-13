@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="900" prefHeight="720"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            style="-fx-base: #ffe6d1; -fx-control-inner-background: #fff9f5; -fx-focus-color: #ff8d4f;">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 10; -fx-background-color: #ffc499;">
+            <Label text="Samochód:" style="-fx-text-fill: #6b3900; -fx-font-weight: bold;"/>
+            <ComboBox fx:id="carComboBox" prefWidth="180" promptText="Wybierz..."/>
+            <Button fx:id="addCarButton" text="Dodaj nowy" style="-fx-base: #ff7033; -fx-text-fill: white;"/>
+            <Button fx:id="deleteCarButton" text="Usuń" style="-fx-base: #ffa077;"/>
+        </HBox>
+    </top>
+
+    <!-- LEWA STRONA: pudrowe tło i 4 panele w różnych odcieniach różu -->
+    <left>
+        <VBox spacing="8" prefWidth="280" style="-fx-padding: 10; -fx-background-color: #fff0e6;">
+
+            <TitledPane text="Samochód" style="-fx-base: #ffcbaa;">
+                <VBox spacing="8">
+                    <GridPane hgap="8" vgap="6">
+                        <Label text="Model:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <TextField fx:id="modelTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                        <Label text="Nr rej.:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <TextField fx:id="regNumberTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                        <Label text="Waga:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <TextField fx:id="weightTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                        <Label text="Prędkość:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                        <TextField fx:id="speedTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                        <Label text="Włączony:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                        <TextField fx:id="statusTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                    </GridPane>
+                    <HBox spacing="8">
+                        <Button fx:id="startButton" text="Włącz" style="-fx-base: #ff7e2e; -fx-text-fill: white;"/>
+                        <Button fx:id="stopButton" text="Wyłącz" style="-fx-base: #ffbc85;"/>
+                    </HBox>
+                </VBox>
+            </TitledPane>
+
+            <TitledPane text="Silnik" style="-fx-base: #f7cc9a;">
+                <VBox spacing="8">
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Obroty:"/>
+                        <TextField fx:id="rpmTextField" editable="false"/>
+                    </HBox>
+                    <HBox spacing="8">
+                        <Button fx:id="addGasButton" text="Dodaj gazu" style="-fx-base: #e66800; -fx-text-fill: white;"/>
+                        <Button fx:id="reduceGasButton" text="Ujmij gazu" style="-fx-base: #ffb180;"/>
+                    </HBox>
+                </VBox>
+            </TitledPane>
+
+            <TitledPane text="Skrzynia biegów" style="-fx-base: #f4ceb3;">
+                <VBox spacing="8">
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Bieg:"/>
+                        <TextField fx:id="gearTextField" editable="false"/>
+                    </HBox>
+                    <HBox spacing="8">
+                        <Button fx:id="gearUpButton" text="Bieg w górę" style="-fx-base: #ef9246; -fx-text-fill: white;"/>
+                        <Button fx:id="gearDownButton" text="Bieg w dół" style="-fx-base: #f0ba94;"/>
+                    </HBox>
+                </VBox>
+            </TitledPane>
+
+            <TitledPane text="Sprzęgło" style="-fx-base: #ffdcb3;">
+                <VBox spacing="8">
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Stan:"/>
+                        <TextField fx:id="clutchStateTextField" editable="false"/>
+                    </HBox>
+                    <HBox spacing="8">
+                        <Button fx:id="pressClutchButton" text="Wciśnij" style="-fx-base: #ff974d; -fx-text-fill: white;"/>
+                        <Button fx:id="releaseClutchButton" text="Zwolnij" style="-fx-base: #ffb899;"/>
+                    </HBox>
+                </VBox>
+            </TitledPane>
+
+        </VBox>
+    </left>
+
+    <!-- ŚRODEK: brokatowo-różowa mapa ze zdjęciem kotka -->
+    <center>
+        <Pane fx:id="mapPane"
+              style="-fx-background-color:
+                     linear-gradient(to bottom right, #ffab7e, #ffd2c2, #ff9a5c, #ffe8d6, #ff85c0),
+                     radial-gradient(center 10% 15%, radius 0.7%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%),
+                     radial-gradient(center 22% 40%, radius 0.5%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 100%),
+                     radial-gradient(center 35% 18%, radius 0.9%, rgba(255,245,252,0.95) 0%, rgba(255,255,255,0) 100%),
+                     radial-gradient(center 52% 12%, radius 0.6%, rgba(255,255,255,1.0) 0%, rgba(255,255,255,0) 100%),
+                     radial-gradient(center 70% 25%, radius 0.8%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%),
+                     radial-gradient(center 88% 14%, radius 0.6%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 100%),
+                     radial-gradient(center 15% 68%, radius 0.9%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 100%),
+                     radial-gradient(center 32% 78%, radius 0.6%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%),
+                     radial-gradient(center 48% 55%, radius 1.0%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 100%),
+                     radial-gradient(center 64% 44%, radius 0.5%, rgba(255,255,255,1.0) 0%, rgba(255,255,255,0) 100%),
+                     radial-gradient(center 78% 62%, radius 0.8%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%),
+                     radial-gradient(center 90% 80%, radius 0.9%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 100%),
+                     radial-gradient(center 58% 86%, radius 0.6%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%),
+                     radial-gradient(center 82% 40%, radius 0.5%, rgb(255 0 0 / 0.6) 0%, rgba(255,20,147,0) 100%),
+                     radial-gradient(center 42% 35%, radius 0.5%, rgb(0 255 193 / 0.5) 0%, rgba(255,20,147,0) 100%);">
+            <Label text="Mapa 🤓" layoutX="10" layoutY="10" style="-fx-text-fill: #ff5800; -fx-font-weight: bold;"/>
+            <ImageView fx:id="carImageView" fitWidth="480" fitHeight="60" preserveRatio="false" layoutX="50" layoutY="50">
+                <image>
+                    <Image url="@/images/punto.png"/>
+                </image>
+            </ImageView>
+        </Pane>
+    </center>
+
+</BorderPane>

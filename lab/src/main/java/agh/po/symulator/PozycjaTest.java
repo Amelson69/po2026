@@ -11,13 +11,12 @@ public class PozycjaTest {
         start.x = 0.0;
         start.y = 0.0;
 
-        Pozycja cel = new Pozycja();
-        cel.x = 3.0;
-        cel.y = 4.0; // odległość = 5.0
+        Pozycja cel1 = new Pozycja();
+        cel1.x = 3.0;
+        cel1.y = 4.0; // odległość = 5.0
 
         // Prędkość 10, dt = 0.2 -> krok = 2.0 (2/5 trasy: x = 1.2, y = 1.6)
-        start.przemiesc(0.2, 10.0, cel);
-
+        start.przemiesc(0.2, 10.0, cel1);
         assertEquals(1.2, start.x, 0.0001);
         assertEquals(1.6, start.y, 0.0001);
     }
