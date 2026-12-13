@@ -1,9 +1,9 @@
-package lab.src.main.java.agh.po.zadania;
+package agh.po.zadania;
 
-import lab.src.main.java.agh.po.animals.Animal;
-import lab.src.main.java.agh.po.animals.Dog;
-import lab.src.main.java.agh.po.animals.Parrot;
-import lab.src.main.java.agh.po.animals.Snake;
+import agh.po.animals.Animal;
+import agh.po.animals.Dog;
+import agh.po.animals.Parrot;
+import agh.po.animals.Snake;
 
 import java.util.Random;
 

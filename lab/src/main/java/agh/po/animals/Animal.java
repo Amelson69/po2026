@@ -1,4 +1,4 @@
-package lab.src.main.java.agh.po.animals;
+package agh.po.animals;
 
 
 public abstract class Animal {
