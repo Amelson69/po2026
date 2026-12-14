@@ -33,7 +33,7 @@ Projekt rozwijacie w **tym samym forku**, w którym macie laboratorium — nie z
 
 ### Struktura katalogów
 
-W korzeniu forka, obok katalogu `lab/`, jest katalog `projekt/`:
+W korzeniu forka, obok katalogu `lab/`, jest katalog ``:
 
 ```
 po2026/
@@ -43,11 +43,11 @@ po2026/
     ...             ← reszta: wasz kod, dowolny system budowania
 ```
 
-**Jedyny narzucony wymóg to podkatalog `projekt/uml/`.** Poza nim macie pełną dowolność — Maven, Gradle, Spring Boot, dowolna struktura pakietów — zgodnie z technologią, którą wybraliście dla swojego tematu.
+**Jedyny narzucony wymóg to podkatalog ``.** Poza nim macie pełną dowolność — Maven, Gradle, Spring Boot, dowolna struktura pakietów — zgodnie z technologią, którą wybraliście dla swojego tematu.
 
 ### Diagramy UML — PlantUML, tekstowo
 
-Diagramy projektowe (przypadki użycia, sekwencji, klas) piszecie jako kod w **PlantUML** (pliki `.puml`), nie rysujecie ich w narzędziu graficznym. Trafiają do repo jako zwykłe pliki tekstowe w `projekt/uml/` — bez eksportowania do PNG/SVG.
+Diagramy projektowe (przypadki użycia, sekwencji, klas) piszecie jako kod w **PlantUML** (pliki `.puml`), nie rysujecie ich w narzędziu graficznym. Trafiają do repo jako zwykłe pliki tekstowe w `` — bez eksportowania do PNG/SVG.
 
 Dlaczego tekstowo: historia zmian w plikach `.puml` pokazuje, jak wasz projekt ewoluował — to dla nas (i dla was) czytelniejsze niż porównywanie obrazków, i jest dowodem, że diagramy powstawały w trakcie pracy nad projektem, a nie na końcu "bo wymagane".
 
