@@ -11,5 +11,6 @@ public class Sprzeglo extends Komponent{
         this.stanSprzegla = false;
     };
 
-    public boolean getstanSprzegla(){return  stanSprzegla;};
+    public boolean getStanSprzegla(){return  stanSprzegla;}
+
 }

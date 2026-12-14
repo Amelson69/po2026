@@ -1,8 +1,5 @@
 package agh.po.symulator;
 
-import static java.lang.Math.pow;
-import static java.lang.Math.sqrt;
-
 public class Pozycja {
     double x;
     double y;
@@ -20,11 +17,11 @@ public class Pozycja {
         double dy = cel.y - this.y;
 
         double krok = v*dt;
-        double odleglosc = sqrt(pow(dx, 2) + pow(dy, 2));
+        double odleglosc = Math.sqrt(Math.pow(dx, 2) + Math.pow(dy, 2));
 
         if (odleglosc>krok) {
-            this.x = this.x + (krok * (cel.x / odleglosc)); // nawias daje cosinus kroku
-            this.y = this.y + (krok * (cel.y / odleglosc));
+            this.x = this.x + (krok * (dx / odleglosc)); // nawias daje cosinus kroku
+            this.y = this.y + (krok * (dy / odleglosc));
         }
         else { //jeśli odległość jest równa 0, nie odbywa się żadne dzielenie, zakładamy krok >0 ZAWSZE
             this.x = cel.x;

@@ -54,4 +54,8 @@ public class PozycjaTest {
         assertEquals(3.0, start.x, 0.0001);
         assertEquals(4.0, start.y, 0.0001);
     }
+
+
+
+
 }

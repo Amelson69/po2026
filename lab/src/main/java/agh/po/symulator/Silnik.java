@@ -21,12 +21,12 @@ public class Silnik extends Komponent{
         obroty = 0;
     };
 
-    void zwiekszObroty(){
+    public void zwiekszObroty(){
         if(this.obroty+100<=this.maxObroty && this.wlaczony){
             this.obroty = this.obroty + 100;
         }
     }
-    void zmniejszObroty(){
+    public void zmniejszObroty(){
         if(this.obroty-100>=this.minObroty && this.wlaczony){
             this.obroty = this.obroty - 100;
         }
