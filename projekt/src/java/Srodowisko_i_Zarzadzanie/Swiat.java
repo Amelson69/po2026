@@ -1,8 +1,5 @@
-package projekt.src.java.Srodowisko_i_Zarzadzanie;
+package Srodowisko_i_Zarzadzanie;
 
-import java.io.File;                  // Import the File class
-import java.io.FileNotFoundException;
-import java.util.Scanner;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
@@ -10,44 +7,37 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 public class Swiat {
-    short msc;
+    boolean wlasne_dane = false;
 
     void main() {
-        czytanie_danych(new File(plikWybor((short) 1)));
+        czytanie_danych();
     }
 
-    public String plikWybor(short msc) {
-        return switch (msc) {
-            case 1 -> "projekt/src/Dane_Zewnetrzne/Styczen.txt";
-            default -> "projekt/src/Dane_Zewnetrzne/Styczen.txt";
-        };
-    }
-
-    public void czytanie_danych(File myObj) {
-
+    public void czytanie_danych() {
+        String url;
         // Zamiast ścieżki do .txt podajesz URL JDBC do pliku bazy (również ścieżką względną pod Gita!)
-        String url = "jdbc:sqlite:C:/Users/Amelia/IdeaProjects/po2026/projekt/src/Dane_Zewnetrzne/defaultWeather.db";
+        if (!wlasne_dane) {
+            url = "jdbc:sqlite:projekt/src/defaultWeather.db";
+        } else {
+            url = "PODAJ LINK DO WŁASNYCH DANYCH";
+        }
 
-        String zapytanie = "SELECT data FROM Styczen";
-
-        // try-with-resources automatycznie zamknie połączenie po zakończeniu
         try (Connection conn = DriverManager.getConnection(url);
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(zapytanie)) {
+             Statement stmt = conn.createStatement()) {
 
-            // Przechodzimy wiersz po wierszu (jak scanner.hasNextLine())
+            // Wpisz nazwę swojej tabeli zamiast 'pogoda'
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Styczen");
+
             while (rs.next()) {
-                String imie = rs.getString("imie");
-                int wiek = rs.getInt("wiek");
-                boolean zyje = rs.getBoolean("czy_zyje");
-
-                System.out.println(imie + " | wiek: " + wiek + " | żyje: " + zyje);
+                // Odczyt po nazwach kolumn z bazy, np.:
+                System.out.println(rs.getString(1) + " | " + rs.getDouble(2));
             }
 
         } catch (SQLException e) {
-            System.out.println("Błąd bazy danych: " + e.getMessage());
-
+            System.out.println("Błąd bazy: " + e.getMessage());
         }
+
     }
 }
+
 
