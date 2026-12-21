@@ -17,6 +17,9 @@ public class SkrzyniaBiegow extends Komponent{
         if (aktualnyBieg < iloscBiegow) {
             aktualnyBieg++;
         }
+        else {
+            throw new IllegalStateException("Nie można zwiększyć biegu powyżej maksymalnego!");
+        }
     }
     public void zmniejszBieg() {
         if (!this.sprzeglo.getStanSprzegla()) {
@@ -25,6 +28,7 @@ public class SkrzyniaBiegow extends Komponent{
         if (aktualnyBieg > 0) {
             aktualnyBieg--;
         }
+        else{throw new IllegalStateException("Nie można zmniejszyć biegu poniżej minimalnego!");}
     }
 
 

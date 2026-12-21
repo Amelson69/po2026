@@ -24,7 +24,10 @@ public class Samochod {
     }
 
     public void wlacz() {
-        silnik.uruchom();
+        if(this.sprzeglo.getStanSprzegla()) {
+            silnik.uruchom();
+        }
+        else {
     }
 
     public void wylacz() {

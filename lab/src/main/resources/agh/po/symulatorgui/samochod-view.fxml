@@ -53,7 +53,7 @@
                 <VBox spacing="8">
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Obroty:"/>
-                        <TextField fx:id="rpmTextField" editable="false"/>
+                        <TextField fx:id="engineRpmTextField" editable="false"/>
                     </HBox>
                     <HBox spacing="8" alignment="CENTER_LEFT">
                         <Label text="Nazwa:"/>
@@ -119,8 +119,8 @@
                         <TextField fx:id="clutchWeightTextField" editable="false"/>
                     </HBox>
                     <HBox spacing="8">
-                        <Button fx:id="pressClutchButton" text="Wciśnij" style="-fx-base: #ff974d; -fx-text-fill: white;"/>
-                        <Button fx:id="releaseClutchButton" text="Zwolnij" style="-fx-base: #ffb899;"/>
+                        <Button fx:id="pressClutchButton" text="Wciśnij" onAction="#onPressClutch" style="-fx-base: #ff974d; -fx-text-fill: white;"/>
+                        <Button fx:id="releaseClutchButton" text="Zwolnij" onAction="#onReleaseClutch" style="-fx-base: #ffb899;"/>
                     </HBox>
                 </VBox>
             </TitledPane>

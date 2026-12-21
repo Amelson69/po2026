@@ -13,4 +13,9 @@ public class Sprzeglo extends Komponent{
 
     public boolean getStanSprzegla(){return  stanSprzegla;}
 
+    public String getStanSprzeglatxt(){
+        if (stanSprzegla){return "wciśnięte";}
+        else{return "puszczone";}
+    }
+
 }

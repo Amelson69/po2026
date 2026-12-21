@@ -28,4 +28,10 @@ public class Pozycja {
             this.y = cel.y;
         }
     }
+
+    public double getX() {return x;}
+    public double getY() {return y;}
+
+    public void setX(double pozX){x=pozX;}
+    public void setY(double pozY){y=pozY;}
 }

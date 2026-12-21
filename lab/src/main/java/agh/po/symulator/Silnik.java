@@ -22,19 +22,32 @@ public class Silnik extends Komponent{
     };
 
     public void zwiekszObroty(){
-        if(this.obroty+100<=this.maxObroty && this.wlaczony){
+        if (!this.wlaczony){
+            throw new IllegalStateException("Nie można zwiększyć obrotów gdy silnik jest wyłączony!");
+        }
+        if(this.obroty+100<=this.maxObroty){
             this.obroty = this.obroty + 100;
         }
+        else{
+            throw new IllegalStateException("Nie można zwiększyć obrotów powyżej maksymalnych!");
+        };
     }
     public void zmniejszObroty(){
-        if(this.obroty-100>=this.minObroty && this.wlaczony){
+        if (!this.wlaczony){
+            throw new IllegalStateException("Nie można zmniejszyć obrotów gdy silnik jest wyłączony!");
+        }
+        if(this.obroty-100>=this.minObroty){
             this.obroty = this.obroty - 100;
+        }
+        else{
+            throw new IllegalStateException("Nie można zmniejszyć obrotów poniżej minimalnych!");
         }
     }
 
 
     public int getObroty(){return this.obroty;}
 
+    public boolean isWlaczony() {return wlaczony;}
 
     public double getAktualnePrzelozenie() {
         return switch (this.skrzynia.aktualnyBieg) {
