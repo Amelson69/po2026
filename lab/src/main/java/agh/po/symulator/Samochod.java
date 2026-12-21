@@ -4,13 +4,11 @@ public class Samochod {
     private final Silnik silnik;
     private final SkrzyniaBiegow skrzynia;
     private final Sprzeglo sprzeglo;
-    private int waga;
-    private Pozycja pozycja;
+    private final int waga;
+    private final Pozycja pozycja;
 
-
-
-    String model;
-    String rejestracja;
+    private final String model;
+    private final String rejestracja;
 
 
     public Samochod(String model, String rejestracja, int waga, Silnik silnik, SkrzyniaBiegow skrzynia, Sprzeglo sprzeglo, Pozycja pozycja) {
@@ -27,16 +25,21 @@ public class Samochod {
         if(this.sprzeglo.getStanSprzegla()) {
             silnik.uruchom();
         }
-        else {
+        else {throw new IllegalStateException("Nie można włączyć samochodu bez wciśniętego sprzęgła!");}
     }
 
     public void wylacz() {
-        silnik.zatrzymaj();
+        if(this.sprzeglo.getStanSprzegla()) {
+            silnik.zatrzymaj();
+        }
+        else {throw new IllegalStateException("Nie można wyłączyć samochodu bez wciśniętego sprzęgła!");}
     }
 
     public double getVelocity() {
-        double v = (this.silnik.obroty * 60 * 2)/(this.silnik.getAktualnePrzelozenie() * 1000);
-        return v;
+        if (this.getSkrzynia().getBieg() !=0 && this.getSilnik().wlaczony) {
+            return (this.silnik.obroty * 60 * 2) / (this.silnik.getAktualnePrzelozenie() * 1000);
+        }
+        else return 0;
     }
 
     public Pozycja getPozycja() {

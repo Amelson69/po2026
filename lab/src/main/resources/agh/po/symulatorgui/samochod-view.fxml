@@ -15,8 +15,8 @@
         <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 10; -fx-background-color: #ffc499;">
             <Label text="Samochód:" style="-fx-text-fill: #6b3900; -fx-font-weight: bold;"/>
             <ComboBox fx:id="carComboBox" prefWidth="180" promptText="Wybierz..."/>
-            <Button fx:id="addCarButton" text="Dodaj nowy" style="-fx-base: #ff7033; -fx-text-fill: white;"/>
-            <Button fx:id="deleteCarButton" text="Usuń" style="-fx-base: #ffa077;"/>
+            <Button fx:id="addCarButton" text="Dodaj nowy" onAction="#onAddCarButton" style="-fx-base: #ff7033; -fx-text-fill: white;"/>
+            <Button fx:id="deleteCarButton" text="Usuń" onAction="#onDeleteCarButton" style="-fx-base: #ffa077;"/>
         </HBox>
     </top>
 
