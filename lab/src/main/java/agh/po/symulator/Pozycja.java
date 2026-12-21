@@ -4,14 +4,6 @@ public class Pozycja {
     double x;
     double y;
 
-    void aktualizujPozycję(double deltaX, double deltaY) {
-
-    }
-
-    String getPozycja() {
-        return "Pozycja";
-    }
-
     public void przemiesc(double dt, double v, Pozycja cel) {
         double dx = cel.x - this.x;
         double dy = cel.y - this.y;

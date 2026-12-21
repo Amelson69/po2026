@@ -5,11 +5,11 @@ public class Sprzeglo extends Komponent{
 
     public void wcisnij(){
         this.stanSprzegla = true;
-    };
+    }
 
     public void zwolnij(){
         this.stanSprzegla = false;
-    };
+    }
 
     public boolean getStanSprzegla(){return  stanSprzegla;}
 

@@ -66,37 +66,37 @@ public class SamochodController {
     public void setIntialValues(){
         //Punciak
             //Sprzęgło
-        punciak.getSprzeglo().setNazwa("Szybkie Sprzęgło");
-        punciak.getSprzeglo().setWaga(1);
-        punciak.getSprzeglo().setCena(69);
+        punciak.sprzeglo().setNazwa("Szybkie Sprzęgło");
+        punciak.sprzeglo().setWaga(1);
+        punciak.sprzeglo().setCena(69);
             //Skrzynia Biegów
-        punciak.getSkrzynia().setNazwa("Szybka Szkrynia Biegów");
-        punciak.getSkrzynia().setWaga(2);
-        punciak.getSkrzynia().setCena(420);
+        punciak.skrzynia().setNazwa("Szybka Szkrynia Biegów");
+        punciak.skrzynia().setWaga(2);
+        punciak.skrzynia().setCena(420);
             //Silnik
-        punciak.getSilnik().setNazwa("Szybki Silnik");
-        punciak.getSilnik().setWaga(8);
-        punciak.getSilnik().setCena(2137);
+        punciak.silnik().setNazwa("Szybki Silnik");
+        punciak.silnik().setWaga(8);
+        punciak.silnik().setCena(2137);
             //Pozycja
-        punciak.getPozycja().setX(0);
-        punciak.getPozycja().setY(0);
+        punciak.pozycja().setX(0);
+        punciak.pozycja().setY(0);
 
         //Punciak
             //Sprzęgło
-        audi.getSprzeglo().setNazwa("Fajne Sprzęgło");
-        audi.getSprzeglo().setWaga(2);
-        audi.getSprzeglo().setCena(70);
+        audi.sprzeglo().setNazwa("Fajne Sprzęgło");
+        audi.sprzeglo().setWaga(2);
+        audi.sprzeglo().setCena(70);
             //Skrzynia Biegów
-        audi.getSkrzynia().setNazwa("Fajna Szkrynia Biegów");
-        audi.getSkrzynia().setWaga(3);
-        audi.getSkrzynia().setCena(421);
+        audi.skrzynia().setNazwa("Fajna Szkrynia Biegów");
+        audi.skrzynia().setWaga(3);
+        audi.skrzynia().setCena(421);
             //Silnik
-        audi.getSilnik().setNazwa("Fajny Silnik");
-        audi.getSilnik().setWaga(9);
-        audi.getSilnik().setCena(2138);
+        audi.silnik().setNazwa("Fajny Silnik");
+        audi.silnik().setWaga(9);
+        audi.silnik().setCena(2138);
             //Pozycja
-        audi.getPozycja().setX(0);
-        audi.getPozycja().setY(0);
+        audi.pozycja().setX(0);
+        audi.pozycja().setY(0);
 
         refresh();
     }
@@ -104,31 +104,31 @@ public class SamochodController {
 
 
     private void refresh() {
-        modelTextField.setText(samochod.getModel());
-        regNumberTextField.setText(samochod.getRejestracja());
-        weightTextField.setText(String.valueOf(samochod.getWaga()));
+        modelTextField.setText(samochod.model());
+        regNumberTextField.setText(samochod.rejestracja());
+        weightTextField.setText(String.valueOf(samochod.waga()));
         speedTextField.setText(String.valueOf(samochod.getVelocity()));
-        statusTextField.setText(String.valueOf(samochod.getSilnik().isWlaczony()));
-        gearTextField.setText(String.valueOf(samochod.getSkrzynia().getBieg()));
+        statusTextField.setText(String.valueOf(samochod.silnik().isWlaczony()));
+        gearTextField.setText(String.valueOf(samochod.skrzynia().getBieg()));
 
 
-        engineRpmTextField.setText(String.valueOf(samochod.getSilnik().getObroty()));
-        engineNameTextField.setText(samochod.getSilnik().getNazwa());
-        enginePriceTextField.setText(String.valueOf(samochod.getSilnik().getCena()));
-        engineWeightTextField.setText(String.valueOf(samochod.getSilnik().getWaga()));
+        engineRpmTextField.setText(String.valueOf(samochod.silnik().getObroty()));
+        engineNameTextField.setText(samochod.silnik().getNazwa());
+        enginePriceTextField.setText(String.valueOf(samochod.silnik().getCena()));
+        engineWeightTextField.setText(String.valueOf(samochod.silnik().getWaga()));
 
-        gearTextField.setText(String.valueOf(samochod.getSkrzynia().getBieg()));
-        gearNameTextField.setText(samochod.getSkrzynia().getNazwa());
-        gearPriceTextField.setText(String.valueOf(samochod.getSkrzynia().getCena()));
-        gearWeightTextField.setText(String.valueOf(samochod.getSkrzynia().getWaga()));
+        gearTextField.setText(String.valueOf(samochod.skrzynia().getBieg()));
+        gearNameTextField.setText(samochod.skrzynia().getNazwa());
+        gearPriceTextField.setText(String.valueOf(samochod.skrzynia().getCena()));
+        gearWeightTextField.setText(String.valueOf(samochod.skrzynia().getWaga()));
 
-        clutchStateTextField.setText(samochod.getSprzeglo().getStanSprzeglatxt());
-        clutchNameTextField.setText(samochod.getSprzeglo().getNazwa());
-        clutchPriceTextField.setText(String.valueOf(samochod.getSprzeglo().getCena()));
-        clutchWeightTextField.setText(String.valueOf(samochod.getSprzeglo().getWaga()));
+        clutchStateTextField.setText(samochod.sprzeglo().getStanSprzeglatxt());
+        clutchNameTextField.setText(samochod.sprzeglo().getNazwa());
+        clutchPriceTextField.setText(String.valueOf(samochod.sprzeglo().getCena()));
+        clutchWeightTextField.setText(String.valueOf(samochod.sprzeglo().getWaga()));
 
-        carImageView.setTranslateX(samochod.getPozycja().getX());
-        carImageView.setTranslateY(samochod.getPozycja().getY());
+        carImageView.setTranslateX(samochod.pozycja().getX());
+        carImageView.setTranslateY(samochod.pozycja().getY());
     }
 
     private void pokazBlad(String wiadomosc) {
@@ -147,7 +147,7 @@ public class SamochodController {
         carComboBox.setConverter(new StringConverter<Samochod>() {
             @Override
             public String toString(Samochod samochod) {
-                return samochod == null ? "" : samochod.getModel();
+                return samochod == null ? "" : samochod.model();
             }
 
             @Override
@@ -186,7 +186,7 @@ public class SamochodController {
     @FXML
     private void onGearUpButton() {
         try {
-            samochod.getSkrzynia().zwiekszBieg();
+            samochod.skrzynia().zwiekszBieg();
         } catch (Exception wcSprz) {
             pokazBlad(wcSprz.getMessage());
         }
@@ -195,7 +195,7 @@ public class SamochodController {
     @FXML
     private void onGearDownButton() {
         try {
-            samochod.getSkrzynia().zmniejszBieg();
+            samochod.skrzynia().zmniejszBieg();
         } catch (Exception wcSprz) {
             pokazBlad(wcSprz.getMessage());
         }
@@ -204,7 +204,7 @@ public class SamochodController {
     @FXML
     private void onAddGasButton() {
         try {
-            samochod.getSilnik().zwiekszObroty();
+            samochod.silnik().zwiekszObroty();
         } catch (Exception e) {
             pokazBlad(e.getMessage());
         }
@@ -214,7 +214,7 @@ public class SamochodController {
     @FXML
     private void onReduceGasButton() {
         try {
-            samochod.getSilnik().zmniejszObroty();
+            samochod.silnik().zmniejszObroty();
         } catch (Exception e) {
             pokazBlad(e.getMessage());
         }
@@ -223,13 +223,13 @@ public class SamochodController {
 
     @FXML
     public void onPressClutch() {
-        samochod.getSprzeglo().wcisnij();
+        samochod.sprzeglo().wcisnij();
         refresh();
     }
 
     @FXML
     public void onReleaseClutch(){
-        samochod.getSprzeglo().zwolnij();
+        samochod.sprzeglo().zwolnij();
         refresh();
     }
 

@@ -14,12 +14,12 @@ public class Silnik extends Komponent{
     void uruchom(){
         wlaczony = true;
         obroty = minObroty;
-    };
+    }
 
     void zatrzymaj(){
         wlaczony = false;
         obroty = 0;
-    };
+    }
 
     public void zwiekszObroty(){
         if (!this.wlaczony){
@@ -30,7 +30,7 @@ public class Silnik extends Komponent{
         }
         else{
             throw new IllegalStateException("Nie można zwiększyć obrotów powyżej maksymalnych!");
-        };
+        }
     }
     public void zmniejszObroty(){
         if (!this.wlaczony){

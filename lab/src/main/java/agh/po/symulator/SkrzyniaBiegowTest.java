@@ -7,14 +7,14 @@ import static org.junit.Assert.assertThrows;
 public class SkrzyniaBiegowTest {
 
     @Test
-    public void bladZwiekszanie() throws Exception {
+    public void bladZwiekszanie() {
         Sprzeglo sprzeglo = new Sprzeglo();
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow(sprzeglo);
         sprzeglo.zwolnij();
         assertThrows(IllegalStateException.class, skrzynia::zwiekszBieg);
     }
     @Test
-    public void bladZmniejszanie() throws Exception {
+    public void bladZmniejszanie() {
         Sprzeglo sprzeglo = new Sprzeglo();
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow(sprzeglo);
         sprzeglo.zwolnij();
@@ -22,7 +22,7 @@ public class SkrzyniaBiegowTest {
     }
 
     @Test
-    public void biegNieWychodziPozaZakres() throws Exception {
+    public void biegNieWychodziPozaZakres() {
         Sprzeglo sprzeglo = new Sprzeglo();
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow(sprzeglo);
 
@@ -43,11 +43,11 @@ public class SkrzyniaBiegowTest {
     }
 
     @Test
-    public void syf() throws Exception {
-        Sprzeglo sprzeglo = new Sprzeglo();
-        SkrzyniaBiegow skrzynia = new SkrzyniaBiegow(sprzeglo);
+    public void syf() {
+        Sprzeglo sprzeglo1 = new Sprzeglo();
+        SkrzyniaBiegow skrzynia = new SkrzyniaBiegow(sprzeglo1);
 
-        sprzeglo.wcisnij();
+        sprzeglo1.wcisnij();
 
         // Próba wyjścia powyżej maksymalnego biegu (6)
         for (int i = 0; i < 15; i++) {

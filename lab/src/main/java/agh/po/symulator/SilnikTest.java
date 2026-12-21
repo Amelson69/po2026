@@ -2,6 +2,7 @@ package agh.po.symulator;
 
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
 
 public class SilnikTest {
 
@@ -24,23 +25,25 @@ public class SilnikTest {
         Silnik silnik = new Silnik(skrzynia);
 
         silnik.uruchom();
-        for (int i = 0; i < 100; i++) {
-            silnik.zwiekszObroty();
-        }
-        assertEquals(5000, silnik.getObroty());
+        assertThrows(IllegalStateException.class, () -> {
+            for (int i = 0; i < 100; i++) {
+                silnik.zwiekszObroty();
+            }
+        });
     }
 
     @Test
-    public void zwiekszObrotyNiePrzekraczaMin() {
+    public void zmniejszObrotyNiePrzekraczaMin() {
         Sprzeglo sprzeglo = new Sprzeglo();
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow(sprzeglo);
         Silnik silnik = new Silnik(skrzynia);
 
         silnik.uruchom();
-        for (int i = 0; i > 0; i--) {
-            silnik.zmniejszObroty();
-        }
-        assertEquals(800, silnik.getObroty());
+        assertThrows(IllegalStateException.class, () -> {
+            for (int i = 0; i < 100; i++) {
+                silnik.zmniejszObroty();
+            }
+        });
     }
 
     @Test
@@ -60,11 +63,11 @@ public class SilnikTest {
         Silnik silnik2 = new Silnik(skrzynia2);
 
         silnik2.uruchom();
-        for (int i = 0; i < 100; i++) {
-            silnik2.zwiekszObroty();
-        }
-        assertEquals(5000, silnik2.getObroty());
-
+        assertThrows(IllegalStateException.class, () -> {
+            for (int i = 0; i < 100; i++) {
+                silnik2.zwiekszObroty();
+            }
+        });
 
 
 
@@ -73,9 +76,10 @@ public class SilnikTest {
         Silnik silnik3 = new Silnik(skrzynia3);
 
         silnik3.uruchom();
-        for (int i = 0; i > 0; i--) {
-            silnik3.zmniejszObroty();
-        }
-        assertEquals(800, silnik3.getObroty());
+        assertThrows(IllegalStateException.class, () -> {
+            for (int i = 0; i < 100; i++) {
+                silnik3.zmniejszObroty();
+            }
+        });
     }
 }
