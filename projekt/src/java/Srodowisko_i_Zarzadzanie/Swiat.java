@@ -2,12 +2,12 @@ package Srodowisko_i_Zarzadzanie;
 
 import java.sql.*;
 import java.time.LocalDate;
+import java.util.concurrent.TimeUnit;
 
 public class Swiat {
     boolean wlasne_dane = false;
-    int dzien = 16;
-    int obecna_godzina;
-    double obecna_temperatura;
+    int rok = 2025;
+    int dni_w_grze = 0;
     int wschod;
     int zachod;
     double T_min;
@@ -15,15 +15,42 @@ public class Swiat {
     double T_sr;
     double opad;
 
-    public record DataWKalendarzu(Miesiac miesiac, int dzienMiesiaca) {
-    }
+    public record DataWKalendarzu(Miesiac miesiac, int dzienMiesiaca) {}
 
 
     void main() {
-//        czytanie_danych_czasowych();
-//        czytanie_danych_pogodowych();
-//        licz_godziny_dnia();
-        test_sprawdz_temperatura(18,10,13,5,17);
+        if (rok % 4 == 0){
+            for (short dzien = 1; dzien < 367; dzien++){
+                System.out.println("~~ DZIEN " + dzien + " ~~");
+                symuluj_dzien(dzien);
+                dni_w_grze++;
+            }
+        }
+        else{
+            for (short dzien = 1; dzien < 366; dzien++){
+                System.out.println("~~ DZIEN " + dzien + " ~~");
+                symuluj_dzien(dzien);
+                dni_w_grze++;
+            }
+        }
+//        sprawdzanie działania temperatury
+//        test_sprawdz_temperatura(18,10,13,5,13);
+//        test_sprawdz_temperatura(20,0,10,8,16);
+//        test_sprawdz_temperatura(20,-20,10,6,18);
+    }
+
+    void symuluj_dzien(short  dzien) {
+        czytanie_danych_czasowych(dzien);
+        czytanie_danych_pogodowych(dzien);
+        for (int godzina = 0; godzina<25;godzina++){
+            //sprawdz_temperature();
+            System.out.println("Dzień: " + dzien + ", Godz: " + godzina + ", Temp:" + sprawdz_temperature(godzina));
+            try {
+                TimeUnit.SECONDS.sleep(1);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 
 
@@ -34,9 +61,9 @@ public class Swiat {
     // ######################################################################################
 
 
-    public DataWKalendarzu kalendarz() {
+    public DataWKalendarzu kalendarz(short dzien) {
         int dzienRoku = ((dzien - 1) % 365) + 1;
-        LocalDate data = LocalDate.ofYearDay(2026, dzienRoku);
+        LocalDate data = LocalDate.ofYearDay(rok, dzienRoku);
 
         Miesiac miesiac = Miesiac.zNumeru(data.getMonthValue());
         int dzienMiesiaca = data.getDayOfMonth();
@@ -44,7 +71,7 @@ public class Swiat {
         return new DataWKalendarzu(miesiac, dzienMiesiaca);
     }
 
-    void czytanie_danych_czasowych(){
+    void czytanie_danych_czasowych(short dzien){
         String url;
         if (!wlasne_dane) {
             //Źródło danych: https://rafalraczynski.com.pl/imgw-archiwum/
@@ -53,7 +80,7 @@ public class Swiat {
             url = "PODAJ LINK DO WŁASNYCH DANYCH";
         }
 
-        DataWKalendarzu dzisiaj = kalendarz();
+        DataWKalendarzu dzisiaj = kalendarz(dzien);
 
         String miesiac_slowo = dzisiaj.miesiac().getNazwa();
         String zapytanie_sql = "SELECT * FROM godziny WHERE miesiąc = ?";
@@ -75,7 +102,7 @@ public class Swiat {
         }
     }
 
-    void czytanie_danych_pogodowych() {
+    void czytanie_danych_pogodowych(short dzien) {
         String url;
         if (!wlasne_dane) {
             //Źródło danych: https://rafalraczynski.com.pl/imgw-archiwum/
@@ -86,12 +113,12 @@ public class Swiat {
 
         //wybieranie tabeli
 
-        DataWKalendarzu dzisiaj = kalendarz();
+        DataWKalendarzu dzisiaj = kalendarz(dzien);
 
         // Nazwa miesiąca jako słowo (String) -> do nazwy tabeli w SQL
         String miesiac_slowo = dzisiaj.miesiac().getNazwa();
         // Numer miesiąca jako liczba (int) -> w razie potrzeby do obliczeń/warunków
-        int miesiac_liczba = dzisiaj.miesiac().getNumer();
+        //int miesiac_liczba = dzisiaj.miesiac().getNumer();
         int nrDnia = dzisiaj.dzienMiesiaca();
 
         String zapytanie_sql = "SELECT * FROM " + miesiac_slowo + " LIMIT 1 OFFSET ?";
@@ -123,21 +150,24 @@ public class Swiat {
 
     }
 
-    int licz_godziny_dnia(){
-        int x = Math.toIntExact(Math.round((24 * T_sr - 3 * T_max - 21 * T_min) / (T_max - T_min)));
+//    int licz_godziny_dnia(){
+//        int x = Math.toIntExact(Math.round((24 * T_sr - 3 * T_max - 21 * T_min) / (T_max - T_min)));
 //        System.out.println("a"+ x);
-        return x;
-    }
+//        return x;
+//    }
 
-    double sprawdz_temperature() {
+    double sprawdz_temperature(int obecna_godzina) {
         return switch ((Integer) obecna_godzina) {
-            //dzien (od wschodu do zachodu)
-            case Integer d when d >= wschod && d < zachod ->
-                    (T_max-T_sr)*Math.sin((obecna_godzina-wschod)/(zachod-wschod))+T_sr;
-            //noc (od zachodu do wschodu)
-            case Integer d when d >= zachod || d < wschod ->
-                    (T_min-T_sr)*Math.sin(Math.PI*(obecna_godzina-zachod)/(wschod-zachod))+T_sr;
-            default -> 0.0;
+            //noc (od północy do wschodu)
+            case Integer d when d < wschod  ->
+                    T_sr-(T_min-T_sr)*Math.sin(Math.PI*(double)(obecna_godzina - wschod)/(24-(zachod-wschod)));
+            //dzień (od wschodu do zachodu)
+            case Integer d when d < zachod ->
+                    T_sr+(T_max-T_sr)*Math.sin(Math.PI*(double)(obecna_godzina-wschod)/(zachod-wschod));
+            //noc (od zachodu do pólnocy dnia następnego)
+            case Integer d ->
+                    T_sr+(T_min-T_sr)*Math.sin(Math.PI*(double)(obecna_godzina - zachod)/(24-(zachod-wschod)));
+            //błąd
 
         };
     }
@@ -149,14 +179,14 @@ public class Swiat {
         wschod = w;
         zachod = z;
 
-        for (int i = 1; i < 25; i++) {
-            obecna_godzina = i;
-            String line = String.valueOf(i) + " " + String.valueOf(sprawdz_temperature());
+        for (int obecna_godzina = 1; obecna_godzina < 25; obecna_godzina++) {
+            String line = (obecna_godzina) + ": " + (sprawdz_temperature(obecna_godzina));
             System.out.println(line);
 
         }
     }
 
+    double getObecna_temperatura(int obecna_godzina){return sprawdz_temperature(obecna_godzina);}
 }
 
 
