@@ -1,15 +1,21 @@
 package Srodowisko_i_Zarzadzanie;
 
+import Ul_i_Populacja.Ul;
+
 import java.sql.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.concurrent.TimeUnit;
 
 public class Swiat {
-    boolean wlasne_dane = false;
-    int rok = 2025;
-    int dni_w_grze = 0;
-    int wschod;
-    int zachod;
+    private final boolean wlasne_dane = false;
+    ArrayList<Ul> ule = new ArrayList<>();
+    private final int rok = 2025;
+    private int dni_w_grze = 0;
+    short publiczna_godzina;
+    double publiczna_temperatura;
+    private int wschod;
+    private int zachod;
     double T_min;
     double T_max;
     double T_sr;
@@ -42,9 +48,10 @@ public class Swiat {
     void symuluj_dzien(short  dzien) {
         czytanie_danych_czasowych(dzien);
         czytanie_danych_pogodowych(dzien);
-        for (int godzina = 0; godzina<25;godzina++){
-            //sprawdz_temperature();
-            System.out.println("Dzień: " + dzien + ", Godz: " + godzina + ", Temp:" + sprawdz_temperature(godzina));
+        for (short godzina = 0; godzina<25;godzina++){
+            publiczna_godzina = godzina;
+            publiczna_temperatura = sprawdz_temperature(godzina);
+            System.out.println("Dzień: " + dzien + ", Godz: " + godzina + ", Temp:" + publiczna_temperatura);
             try {
                 TimeUnit.SECONDS.sleep(1);
             } catch (InterruptedException e) {
@@ -186,7 +193,8 @@ public class Swiat {
         }
     }
 
-    double getObecna_temperatura(int obecna_godzina){return sprawdz_temperature(obecna_godzina);}
+    public short getPubliczna_godzina(){return publiczna_godzina;}
+    public double getObecna_temperatura(){return sprawdz_temperature(publiczna_godzina);}
 }
 
 

@@ -1,12 +1,13 @@
 package Ul_i_Populacja;
 
+import Srodowisko_i_Zarzadzanie.Obserwator;
 import java.util.*;
 
-public class Ul {
+public class Ul implements Obserwator{
     ArrayList<Pszczola> pszczoly = new ArrayList<>();
     ArrayList<Robotnica> robotnice = new ArrayList<>();
     ArrayList<Truten> trutnie = new ArrayList<>();
-    ArrayList<Czerw> czerw = new ArrayList<>();
+    ArrayList<Czerw> czerwie = new ArrayList<>(); //niepoprawne gramatycznie ale dla rozróżnienia XD
 
     float halas;
     float pojemnoscMiodu;
@@ -30,5 +31,10 @@ public class Ul {
 
     public void ekipa(){
         for (Robotnica robotnica : robotnice) {System.out.println(robotnica.imie);}
+    }
+
+    @Override
+    public void minelaGodzina() {
+
     }
 }

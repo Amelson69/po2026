@@ -4,4 +4,6 @@ public class Robotnica extends Pszczola{
     public Robotnica(short wiek, Ul ul) {
         super(wiek, ul);
     }
+
+
 }

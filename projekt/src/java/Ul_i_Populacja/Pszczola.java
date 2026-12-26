@@ -1,6 +1,5 @@
 package Ul_i_Populacja;
 
-
 public abstract class Pszczola {
     protected short wiek;
     protected Ul ul;

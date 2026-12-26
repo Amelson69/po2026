@@ -12,7 +12,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.util.StringConverter;
 
-public class SamochodController {
+public class SamochodController implements SamochodListener {
     public ComboBox carComboBox;
     public Button deleteCarButton;
     public Button addCarButton;
@@ -97,8 +97,6 @@ public class SamochodController {
             //Pozycja
         audi.pozycja().setX(0);
         audi.pozycja().setY(0);
-
-        refresh();
     }
 
 
@@ -156,11 +154,14 @@ public class SamochodController {
             }
         });
         carComboBox.getSelectionModel().selectFirst();
-        samochod = (Samochod) carComboBox.getSelectionModel().getSelectedItem();
+        ustawAktywny((Samochod) carComboBox.getSelectionModel().getSelectedItem());
         setIntialValues();
+
         carComboBox.setOnAction(event -> {
-            samochod = (Samochod) carComboBox.getSelectionModel().getSelectedItem();
-            refresh();
+            ustawAktywny((Samochod) carComboBox.getSelectionModel().getSelectedItem());
+            if (samochod != null) {
+                refresh();
+            }
         });
         refresh();
     }
@@ -172,7 +173,6 @@ public class SamochodController {
         } catch (Exception wlwyl) {
             pokazBlad(wlwyl.getMessage());
         }
-        refresh();
     }
     @FXML
     private void onStopButton() {
@@ -181,56 +181,49 @@ public class SamochodController {
         } catch (Exception wlwyl) {
             pokazBlad(wlwyl.getMessage());
         }
-        refresh();
     }
     @FXML
     private void onGearUpButton() {
         try {
-            samochod.skrzynia().zwiekszBieg();
+            samochod.zwiekszBieg();
         } catch (Exception wcSprz) {
             pokazBlad(wcSprz.getMessage());
         }
-        refresh();
     }
     @FXML
     private void onGearDownButton() {
         try {
-            samochod.skrzynia().zmniejszBieg();
+            samochod.zmniejszBieg();
         } catch (Exception wcSprz) {
             pokazBlad(wcSprz.getMessage());
         }
-        refresh();
     }
     @FXML
     private void onAddGasButton() {
         try {
-            samochod.silnik().zwiekszObroty();
+            samochod.dodajGazu();
         } catch (Exception e) {
             pokazBlad(e.getMessage());
         }
-        refresh();
     }
 
     @FXML
     private void onReduceGasButton() {
         try {
-            samochod.silnik().zmniejszObroty();
+            samochod.ujmijGazu();
         } catch (Exception e) {
             pokazBlad(e.getMessage());
         }
-        refresh();
     }
 
     @FXML
     public void onPressClutch() {
-        samochod.sprzeglo().wcisnij();
-        refresh();
+        samochod.wcisnijSprzeglo();
     }
 
     @FXML
     public void onReleaseClutch(){
-        samochod.sprzeglo().zwolnij();
-        refresh();
+        samochod.zwolnijSprzeglo();
     }
 
     @FXML
@@ -251,14 +244,22 @@ public class SamochodController {
         // Jeśli lista jest pusta
         if (samochody.isEmpty()) {
             samochod = null;
-            refresh();
             return;
         }
 
         // Wybranie pierwszego samochodu z pozostałych
         carComboBox.getSelectionModel().selectFirst();
         samochod = (Samochod) carComboBox.getSelectionModel().getSelectedItem();
+    }
 
+    @Override
+    public void update() {
         refresh();
+    }
+
+    private void ustawAktywny(Samochod nowy) {
+        if (samochod != null) samochod.removeListener(this);
+        samochod = nowy;
+        if (samochod != null) samochod.addListener(this);
     }
 }
